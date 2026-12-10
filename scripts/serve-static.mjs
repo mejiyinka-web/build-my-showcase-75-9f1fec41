@@ -5,7 +5,7 @@ import { resolve, extname, sep } from 'node:path';
 
 // Development tooling only; deployed sites use the hosting provider.
 const root = process.cwd();
-const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain' };
+const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain', '.webp': 'image/webp' };
 createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
@@ -14,7 +14,8 @@ createServer(async (request, response) => {
       response.writeHead(403).end();
       return;
     }
-    if (pathname === '/' || pathname.startsWith('/work/')) file = resolve(root, 'index.html');
+    if (pathname.endsWith('/')) file = resolve(file, 'index.html');
+    else if (!extname(file)) file = resolve(file, 'index.html');
     const info = await stat(file).catch(() => null);
     if (!info?.isFile()) {
       response.writeHead(404).end('Not found');
