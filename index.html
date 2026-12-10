@@ -49,4 +49,8 @@
 <button type="submit">Send enquiry</button></form></div></section>
 </main>
 <footer><div class="wrap"><div class="links"><span>© 2026 Meji Yinka · Kourounde Strategies</span><a href="/datenschutz">Datenschutz</a><a href="/impressum">Impressum</a></div><div class="links"><a href="https://instagram.com/meji.olayinka" target="_blank" rel="noopener">Instagram @meji.olayinka</a><a href="mailto:mejiyinka@gmail.com">mejiyinka@gmail.com</a></div></div></footer>
+<script>
+document.addEventListener('click',function(e){var c=e.target.closest('#work .card');if(!c)return;var h=c.querySelector('h4');window.__lovableEvents?.track?.('project.project_card_clicked',{project:h?h.textContent.trim():'unknown',section:c.closest('.group').querySelector('h3').textContent.trim()});});
+document.querySelector('form[name="enquiry"]').addEventListener('submit',function(){window.__lovableEvents?.track?.('project.enquiry_submitted',{});});
+</script>
 </body></html>

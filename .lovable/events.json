@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.enquiry_submitted": {
+      "event_schema_version": 1,
+      "description": "A visitor submitted the enquiry form with all required fields and consent.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.project_card_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked a project card in the Work section.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "section"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}
